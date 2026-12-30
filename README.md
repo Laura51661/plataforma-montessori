@@ -1,6 +1,6 @@
 # Plataforma curricular · Colegio Montessori
 
-**URL pública:** https://TU_USUARIO.github.io/NOMBRE_DEL_REPOSITORIO/  
+**URL pública:** https://laura51661.github.io/plataforma-montessori/ 
 
 **Equipo:** Laura  
 **Programa:** Maestría en Innovación Docente  
