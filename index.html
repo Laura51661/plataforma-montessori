@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · Colegio Montessori</title>
+<style>
+:root{--c1:#1e2a5e;--c2:#3949ab;--c3:#97a3e0;--c4:#e8eafa;--fondo:#f6f7fc;--acento:#f2b84b;--texto:#1d2430;--gris:#5d6675;--linea:#e6e8ee}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1360px;padding:24px 24px 48px;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5}
+html{background:var(--fondo)}
+header{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;border-radius:20px;padding:28px 32px;border-bottom:5px solid var(--acento);box-shadow:0 10px 30px -12px var(--c1)}
+header h1{margin:0 0 6px;font-size:clamp(22px,3.2vw,32px);letter-spacing:-.02em;line-height:1.2}
+header div{opacity:.9;font-size:14px}
+h2{font-size:20px;color:var(--c1);margin:32px 0 12px;padding-left:12px;border-left:5px solid var(--acento)}
+h3{font-size:15px;color:var(--gris);margin:18px 0 8px}
+.controles{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:20px 0 12px;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px;box-shadow:0 4px 16px -10px #0003}
+label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;font-weight:700;color:var(--c1)}
+input,select,button{font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid #d5d9e2;background:#fff;color:var(--texto);max-width:100%}
+input{min-width:230px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--c3);outline-offset:1px}
+button{cursor:pointer;background:var(--c2);border-color:var(--c2);color:#fff;font-weight:600;padding-inline:18px}
+button:hover{background:var(--c1)}
+#total,#conteo{color:var(--gris);font-size:14px;font-weight:600}
+.tabla,.panel{background:#fff;border:1px solid var(--linea);border-radius:16px;box-shadow:0 8px 24px -16px #0004}
+.tabla{overflow:auto}
+.panel{padding:18px 20px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea)}
+th{position:sticky;top:0;background:var(--c4);color:var(--c1);font-size:12px;letter-spacing:.02em;border-bottom:2px solid var(--c2)}
+tbody tr:hover td{box-shadow:inset 0 0 0 100px #00000008}
+tbody td:first-child{font-weight:700;color:var(--c2);white-space:nowrap}
+td{min-width:64px}
+.bajo,.Alta{background:#fdeaea;color:#8c1d18}.medio,.Media{background:#fff4d6;color:#6d4c00}.alto,.Baja{background:#e3f5e8;color:#1c5c2e}
+.matriz th,.matriz td{text-align:center;border:1px solid var(--linea)}
+.matriz th:first-child,.matriz td:first-child{text-align:left;min-width:220px;white-space:normal;color:var(--texto);font-weight:400}
+.matriz th:first-child{color:var(--c1);font-weight:700}
+.matriz td.I,.ley .I{background:var(--c4);color:var(--c1)}
+.matriz td.D,.ley .D{background:var(--c3);color:#101522}
+.matriz td.C,.ley .C{background:var(--c1);color:#fff}
+.ley{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.ley span{padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.fila{display:grid;grid-template-columns:minmax(120px,320px) 1fr 110px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.pista{background:var(--c4);height:16px;border-radius:99px;overflow:hidden}
+.barra{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.alto-max{max-height:420px}
+form select{max-width:420px}
+@media(max-width:600px){body{padding:14px 16px 32px}header{padding:20px}label,input,select{width:100%;min-width:0}.fila{grid-template-columns:1fr}}
+
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+.menu a{display:block;background:#fff;border:1px solid var(--linea);border-top:8px solid var(--t);border-radius:16px;padding:22px;text-decoration:none;color:var(--texto);box-shadow:0 8px 24px -16px #0004;transition:transform .15s}
+.menu a:hover{transform:translateY(-3px)}.menu a:focus-visible{outline:3px solid var(--t)}
+.menu strong{display:block;font-size:19px;color:var(--t);margin-bottom:6px}
+.menu span{display:block;color:var(--gris);font-size:14px}
+@media(max-width:700px){
+body{padding:14px 14px 32px}
+header{padding:20px}header div{font-size:15px}
+input,select,button{font-size:16px;min-height:48px}
+.controles{flex-direction:column;align-items:stretch}
+.controles label,.controles input,.controles select,.controles button{width:100%;max-width:100%;min-width:0;align-self:stretch}
+label{font-size:14px}
+.tabla{-webkit-overflow-scrolling:touch}
+.tabla table{min-width:760px;font-size:15px}
+th{font-size:13px}
+.matriz th:first-child,.matriz td:first-child{min-width:170px}
+.fila{grid-template-columns:1fr;gap:4px;font-size:15px}
+.menu{grid-template-columns:1fr;gap:14px}
+.menu a{min-height:88px;padding:18px}
+.menu span{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Colegio Montessori</h1>
+<div>Plataforma para analizar, diseñar y evaluar el currículo · Nivel Superior · Datos ficticios</div>
+</header>
+<h2>Menú principal</h2>
+<nav class="menu" aria-label="Menú principal">
+<a href="alumnos.html" style="--t:#3949ab"><strong>Alumnos</strong><span>Consulta desempeño, necesidades de atención y adaptaciones.</span></a>
+<a href="plan-estudios.html" style="--t:#12706f"><strong>Plan de estudios</strong><span>Revisa competencias, asignaturas y la matriz de trazabilidad.</span></a>
+<a href="estrategias.html" style="--t:#7b3f8c"><strong>Estrategias</strong><span>Explora estrategias pedagógicas y sus criterios de evaluación.</span></a>
+<a href="evaluacion.html" style="--t:#0a6a94"><strong>Evaluación</strong><span>Captura resultados y observa el tablero de avance.</span></a>
+<a href="formacion.html" style="--t:#a84a32"><strong>Formación docente</strong><span>Conoce los cursos para el profesorado.</span></a>
+</nav>
+</body>
+</html>
