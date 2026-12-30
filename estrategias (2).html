@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrategias · Colegio Montessori</title>
+<script>
+// URL de tu aplicación web de Apps Script. Si cambia, edita solo esta línea.
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbyOGF4ct7E7avX6gi3PmAv9XAe0ME-jsLyv2SV2_nT5hRP8yNB-Atd7-nglmNgLrrDd/exec";
+// La clave NO se escribe aquí: solo se pide para agregar o editar.
+</script>
+<style>
+:root{--c1:#3f1d4d;--c2:#7b3f8c;--c3:#c096cd;--c4:#f3e8f6;--fondo:#faf6fb;--acento:#e9a23b;--texto:#1d2430;--gris:#5d6675;--linea:#e6e8ee}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1360px;padding:24px 24px 48px;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5}
+html{background:var(--fondo)}
+header{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;border-radius:20px;padding:28px 32px;border-bottom:5px solid var(--acento);box-shadow:0 10px 30px -12px var(--c1)}
+header h1{margin:0 0 6px;font-size:clamp(22px,3.2vw,32px);letter-spacing:-.02em;line-height:1.2}
+header div{opacity:.9;font-size:14px}
+h2{font-size:20px;color:var(--c1);margin:32px 0 12px;padding-left:12px;border-left:5px solid var(--acento)}
+h3{font-size:15px;color:var(--gris);margin:18px 0 8px}
+.controles{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:20px 0 12px;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px;box-shadow:0 4px 16px -10px #0003}
+label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;font-weight:700;color:var(--c1)}
+input,select,button{font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid #d5d9e2;background:#fff;color:var(--texto);max-width:100%}
+input{min-width:230px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--c3);outline-offset:1px}
+button{cursor:pointer;background:var(--c2);border-color:var(--c2);color:#fff;font-weight:600;padding-inline:18px}
+button:hover{background:var(--c1)}
+#total,#conteo{color:var(--gris);font-size:14px;font-weight:600}
+.tabla,.panel{background:#fff;border:1px solid var(--linea);border-radius:16px;box-shadow:0 8px 24px -16px #0004}
+.tabla{overflow:auto}
+.panel{padding:18px 20px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea)}
+th{position:sticky;top:0;background:var(--c4);color:var(--c1);font-size:12px;letter-spacing:.02em;border-bottom:2px solid var(--c2)}
+tbody tr:hover td{box-shadow:inset 0 0 0 100px #00000008}
+tbody td:first-child{font-weight:700;color:var(--c2);white-space:nowrap}
+td{min-width:64px}
+.bajo,.Alta{background:#fdeaea;color:#8c1d18}.medio,.Media{background:#fff4d6;color:#6d4c00}.alto,.Baja{background:#e3f5e8;color:#1c5c2e}
+.matriz th,.matriz td{text-align:center;border:1px solid var(--linea)}
+.matriz th:first-child,.matriz td:first-child{text-align:left;min-width:220px;white-space:normal;color:var(--texto);font-weight:400}
+.matriz th:first-child{color:var(--c1);font-weight:700}
+.matriz td.I,.ley .I{background:var(--c4);color:var(--c1)}
+.matriz td.D,.ley .D{background:var(--c3);color:#101522}
+.matriz td.C,.ley .C{background:var(--c1);color:#fff}
+.ley{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.ley span{padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.fila{display:grid;grid-template-columns:minmax(120px,320px) 1fr 110px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.pista{background:var(--c4);height:16px;border-radius:99px;overflow:hidden}
+.barra{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.alto-max{max-height:420px}
+form select{max-width:420px}
+@media(max-width:600px){body{padding:14px 16px 32px}header{padding:20px}label,input,select{width:100%;min-width:0}.fila{grid-template-columns:1fr}}
+@media(max-width:700px){
+body{padding:14px 14px 32px}
+header{padding:20px}header div{font-size:15px}
+input,select,button{font-size:16px;min-height:48px}
+.controles{flex-direction:column;align-items:stretch}
+.controles label,.controles input,.controles select,.controles button{width:100%;max-width:100%;min-width:0;align-self:stretch}
+label{font-size:14px}
+.tabla{-webkit-overflow-scrolling:touch}
+.tabla table{min-width:760px;font-size:15px}
+th{font-size:13px}
+.matriz th:first-child,.matriz td:first-child{min-width:170px}
+.fila{grid-template-columns:1fr;gap:4px;font-size:15px}
+.menu{grid-template-columns:1fr;gap:14px}
+.menu a{min-height:88px;padding:18px}
+.menu span{font-size:16px}
+}
+@media(max-width:700px){
+.tabla::before{content:"Desliza la tabla hacia los lados ↔";display:block;position:sticky;left:0;width:max-content;padding:10px 14px;font-size:14px;color:var(--gris)}
+.tabla th:first-child,.tabla td:first-child{position:sticky;left:0;z-index:1;box-shadow:2px 0 0 var(--linea)}
+.tabla td:first-child{background:#fff}
+.tabla th:first-child{z-index:2;background:var(--c4)}
+}
+.formulario textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #d5d9e2;width:100%;min-height:70px}
+.formulario .ancho{flex:1 1 100%}
+[hidden]{display:none!important}
+#aviso{font-weight:600}#aviso.error{color:#8c1d18}
+.formulario textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #d5d9e2;width:100%;min-height:80px}
+.formulario .ancho{flex:1 1 100%}
+[hidden]{display:none!important}
+#aviso{font-weight:600}#aviso.error{color:#8c1d18}
+</style>
+</head>
+<body>
+<header>
+<h1>Colegio Montessori · Estrategias pedagógicas</h1>
+<div>Nivel Superior. Datos ficticios.</div>
+</header>
+<p><a href="index.html">← Inicio</a></p>
+
+<form class="controles" id="acceso" hidden>
+ <label>Clave de acceso<input id="clave" type="password" autocomplete="off" required></label>
+ <button>Activar edición</button>
+</form>
+<p id="aviso" role="status"></p>
+
+<div id="contenido" hidden>
+<div class="controles">
+ <label>Buscar<input id="q" type="search" placeholder="Nombre, propósito, recurso..."></label>
+ <label>Competencia<select id="c"><option value="">Todas</option></select></label>
+ <label>Asignatura<select id="a"><option value="">Todas</option></select></label>
+ <label>Tipo de actividad<select id="t"><option value="">Todos</option></select></label>
+ <button type="button" id="limpiar">Limpiar filtros</button>
+ <button type="button" id="nuevo">Agregar estrategia</button>
+ <button type="button" id="recargar">Actualizar datos</button>
+ <button type="button" id="salir">Olvidar clave</button>
+</div>
+
+<form class="controles formulario" id="editor" hidden></form>
+
+<p id="total" aria-live="polite"></p>
+<div class="tabla"><table>
+<thead><tr><th>ID</th><th>Nombre</th><th>Propósito</th><th>Competencia</th><th>Tipo de actividad</th><th>Recursos</th><th>Criterio de evaluación</th><th>Asignatura</th><th>Acción</th></tr></thead>
+<tbody id="filas"></tbody>
+</table></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const normal = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// nombre de la columna en la hoja y etiqueta
+const CAMPOS = [
+  ["ID_ESTRATEGIA", "ID de la estrategia"], ["nombre", "Nombre"], ["propósito", "Propósito"],
+  ["ID_COMPETENCIA", "Competencia"], ["tipo_de_actividad", "Tipo de actividad"], ["recursos", "Recursos"],
+  ["criterio_de_evaluación", "Criterio de evaluación"], ["ID_ASIGNATURA", "Asignatura"]
+];
+const K = "montessori_clave";
+let estrategias = [], columnas = [], competencias = {}, asignaturas = {}, clave = "", editando = false;
+
+function avisar(texto, error) {
+  $("aviso").textContent = texto;
+  $("aviso").className = error ? "error" : "";
+}
+
+async function leerRespuesta(respuesta) {
+  let datos;
+  try { datos = await respuesta.json(); }
+  catch (e) { throw new Error("Google no devolvió datos. Revisa que el acceso de la implementación sea «Cualquier usuario»."); }
+  if (!datos.ok) throw new Error(datos.error || "Google rechazó la petición.");
+  return datos;
+}
+
+// LEER: petición GET sencilla.
+async function leerTabla(tabla) {
+  const url = URL_APPS_SCRIPT + "?tabla=" + tabla + "&clave=" + encodeURIComponent(clave) + "&t=" + Date.now();
+  return (await leerRespuesta(await fetch(url))).datos;
+}
+
+// Busca una columna sin importar mayúsculas ni acentos.
+const columna = (fila, nombre) => Object.keys(fila || {}).find(k => normal(k).trim() === normal(nombre));
+const catalogo = (filas, id) => Object.fromEntries(filas.map(f => [f[columna(f, id)], f[columna(f, "nombre")]]));
+
+function llenar(select, primero, pares) {
+  const antes = select.value;
+  select.replaceChildren(new Option(primero, ""), ...pares.map(([v, t]) => new Option(t, v)));
+  select.value = antes;
+  if (select.selectedIndex < 0) select.value = "";
+}
+const pares = objeto => Object.entries(objeto).map(([k, v]) => [k, k + " · " + v]);
+
+async function cargar() {
+  avisar("Cargando…");
+  const [filas, comps, asigs] = await Promise.all(["ESTRATEGIAS", "COMPETENCIAS", "ASIGNATURAS"].map(leerTabla));
+  if (!filas.length) throw new Error("La pestaña ESTRATEGIAS no tiene filas.");
+  columnas = CAMPOS.map(c => columna(filas[0], c[0]));
+  const falta = CAMPOS.filter((c, i) => !columnas[i]).map(c => c[0]);
+  if (falta.length) throw new Error("Faltan columnas en la hoja: " + falta.join(", "));
+  competencias = catalogo(comps, "ID_COMPETENCIA");
+  asignaturas = catalogo(asigs, "ID_ASIGNATURA");
+  estrategias = filas.map(f => columnas.map(k => String(f[k])));
+  llenar($("c"), "Todas", pares(competencias));
+  llenar($("a"), "Todas", pares(asignaturas));
+  tipos();
+  $("contenido").hidden = false;
+  if (clave) $("acceso").hidden = true;
+  $("salir").hidden = !clave;
+  try { if (clave) sessionStorage.setItem(K, clave); } catch (e) {}
+  mostrar();
+  avisar("Datos leídos de tu hoja de Google.");
+}
+
+// GUARDAR: POST como texto plano. Así el navegador no hace la consulta previa
+// (preflight) que Apps Script no sabe responder, y funciona desde GitHub Pages.
+async function enviar(accion, fila) {
+  const respuesta = await fetch(URL_APPS_SCRIPT, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ clave: clave, accion: accion, tabla: "ESTRATEGIAS", fila: fila })
+  });
+  return leerRespuesta(respuesta);
+}
+
+function tipos() {
+  const c = $("c").value;
+  const lista = [...new Set(estrategias.filter(e => !c || e[3] === c).map(e => e[4]))].sort((x, y) => x.localeCompare(y, "es"));
+  llenar($("t"), "Todos", lista.map(x => [x, x]));
+}
+
+function mostrar() {
+  const q = normal($("q").value.trim()), c = $("c").value, a = $("a").value, t = $("t").value;
+  const lista = estrategias.filter(e =>
+    (!c || e[3] === c) && (!a || e[7] === a) && (!t || e[4] === t) &&
+    normal(e.join(" ") + " " + (competencias[e[3]] || "") + " " + (asignaturas[e[7]] || "")).includes(q));
+  $("filas").replaceChildren(...lista.map(e => {
+    const tr = document.createElement("tr");
+    e.forEach((valor, i) => {
+      const td = document.createElement("td");
+      td.textContent = valor;
+      const nombre = i === 3 ? competencias[valor] : i === 7 ? asignaturas[valor] : "";
+      if (nombre) td.append(document.createElement("br"), nombre);
+      tr.append(td);
+    });
+    const td = document.createElement("td"), boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = "Editar";
+    boton.onclick = () => abrirEditor(e);
+    td.append(boton);
+    tr.append(td);
+    return tr;
+  }));
+  $("total").textContent = lista.length
+    ? "Mostrando " + lista.length + " de " + estrategias.length + " estrategias"
+    : "No hay estrategias que coincidan. Prueba con otro filtro.";
+}
+
+function pedirClave() {
+  $("acceso").hidden = false; $("acceso").scrollIntoView({ behavior: "smooth" }); $("clave").focus();
+  avisar("Para agregar o editar escribe tu clave.");
+}
+function abrirEditor(estrategia) {
+  if (!clave) return pedirClave();
+  editando = Boolean(estrategia);
+  const piezas = CAMPOS.map(([nombre, etiqueta], i) => {
+    const opciones = i === 3 ? competencias : i === 7 ? asignaturas : null;
+    const largo = i === 2 || i === 5 || i === 6;
+    const label = document.createElement("label");
+    const control = document.createElement(opciones ? "select" : largo ? "textarea" : "input");
+    const valor = estrategia ? estrategia[i] : "";
+    control.name = nombre;
+    control.required = true;
+    if (opciones) {
+      llenar(control, "Elige", pares(opciones));
+      if (valor && !(valor in opciones)) control.add(new Option(valor, valor));
+    }
+    if (largo) label.className = "ancho";
+    control.value = valor;
+    if (i === 0 && editando) control.readOnly = true;
+    label.append(etiqueta, control);
+    return label;
+  });
+  const guardar = document.createElement("button"), cancelar = document.createElement("button");
+  guardar.textContent = editando ? "Guardar cambios" : "Guardar estrategia";
+  cancelar.type = "button";
+  cancelar.textContent = "Cancelar";
+  cancelar.onclick = () => { $("editor").hidden = true; };
+  $("editor").replaceChildren(...piezas, guardar, cancelar);
+  $("editor").hidden = false;
+  $("editor").scrollIntoView({ behavior: "smooth" });
+}
+
+$("editor").onsubmit = async ev => {
+  ev.preventDefault();
+  const fila = {};
+  CAMPOS.forEach((c, i) => { fila[columnas[i]] = $("editor").elements[c[0]].value.trim(); });
+  const boton = ev.submitter;
+  boton.disabled = true;          // evita guardar dos veces
+  avisar("Guardando…");
+  try {
+    await enviar(editando ? "editar" : "agregar", fila);
+  } catch (error) {
+    avisar("No se confirmó el guardado: " + error.message + " Pulsa «Actualizar datos» antes de reintentar.", true);
+    boton.disabled = false;
+    return;
+  }
+  $("editor").hidden = true;
+  try { await cargar(); avisar("Guardado en tu hoja de Google."); }
+  catch (error) { avisar("Se guardó, pero no se pudo recargar la tabla. Pulsa «Actualizar datos».", true); }
+};
+
+const falla = e => avisar("No se pudieron leer los datos: " + e.message, true);
+$("acceso").onsubmit = async ev => {
+  ev.preventDefault(); clave = $("clave").value.trim();
+  try { await cargar(); avisar("Edición activada. Ya puedes agregar o editar."); $("clave").value = ""; }
+  catch (e) { clave = ""; avisar("No se activó la edición: " + e.message, true); $("acceso").hidden = false; }
+};
+$("salir").onclick = () => { try { sessionStorage.removeItem(K); } catch (e) {} location.reload(); };
+try { clave = sessionStorage.getItem(K) || ""; } catch (e) {}
+cargar().catch(e => { if (!clave) return falla(e); clave = ""; try { sessionStorage.removeItem(K); } catch (x) {} cargar().catch(falla); });
+// Actualiza cada minuto y al volver a la pestaña
+const refrescar = () => { if (!document.hidden && $("editor").hidden) cargar().catch(falla); };
+setInterval(refrescar, 60000);
+document.addEventListener("visibilitychange", refrescar);
+$("recargar").onclick = () => cargar().catch(falla);
+$("nuevo").onclick = () => abrirEditor(null);
+$("c").addEventListener("input", tipos);
+["q", "c", "a", "t"].forEach(id => $(id).addEventListener("input", mostrar));
+$("limpiar").onclick = () => { ["q", "c", "a", "t"].forEach(id => $(id).value = ""); tipos(); mostrar(); };
+</script>
+</body>
+</html>

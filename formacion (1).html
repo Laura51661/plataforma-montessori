@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formación docente · Colegio Montessori</title>
+<script>
+// URL de tu aplicación web de Apps Script. La clave NO se escribe aquí.
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbyOGF4ct7E7avX6gi3PmAv9XAe0ME-jsLyv2SV2_nT5hRP8yNB-Atd7-nglmNgLrrDd/exec";
+</script>
+<style>
+:root{--c1:#5a2418;--c2:#a84a32;--c3:#dc9c88;--c4:#fbeae4;--fondo:#fdf7f5;--acento:#e3b23c;--texto:#1d2430;--gris:#5d6675;--linea:#e6e8ee}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1360px;padding:24px 24px 48px;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5}
+html{background:var(--fondo)}
+header{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;border-radius:20px;padding:28px 32px;border-bottom:5px solid var(--acento);box-shadow:0 10px 30px -12px var(--c1)}
+header h1{margin:0 0 6px;font-size:clamp(22px,3.2vw,32px);letter-spacing:-.02em;line-height:1.2}
+header div{opacity:.9;font-size:14px}
+h2{font-size:20px;color:var(--c1);margin:32px 0 12px;padding-left:12px;border-left:5px solid var(--acento)}
+h3{font-size:15px;color:var(--gris);margin:18px 0 8px}
+.controles{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:20px 0 12px;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px;box-shadow:0 4px 16px -10px #0003}
+label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;font-weight:700;color:var(--c1)}
+input,select,button{font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid #d5d9e2;background:#fff;color:var(--texto);max-width:100%}
+input{min-width:230px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--c3);outline-offset:1px}
+button{cursor:pointer;background:var(--c2);border-color:var(--c2);color:#fff;font-weight:600;padding-inline:18px}
+button:hover{background:var(--c1)}
+#total,#conteo{color:var(--gris);font-size:14px;font-weight:600}
+.tabla,.panel{background:#fff;border:1px solid var(--linea);border-radius:16px;box-shadow:0 8px 24px -16px #0004}
+.tabla{overflow:auto}
+.panel{padding:18px 20px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea)}
+th{position:sticky;top:0;background:var(--c4);color:var(--c1);font-size:12px;letter-spacing:.02em;border-bottom:2px solid var(--c2)}
+tbody tr:hover td{box-shadow:inset 0 0 0 100px #00000008}
+tbody td:first-child{font-weight:700;color:var(--c2);white-space:nowrap}
+td{min-width:64px}
+.bajo,.Alta{background:#fdeaea;color:#8c1d18}.medio,.Media{background:#fff4d6;color:#6d4c00}.alto,.Baja{background:#e3f5e8;color:#1c5c2e}
+.matriz th,.matriz td{text-align:center;border:1px solid var(--linea)}
+.matriz th:first-child,.matriz td:first-child{text-align:left;min-width:220px;white-space:normal;color:var(--texto);font-weight:400}
+.matriz th:first-child{color:var(--c1);font-weight:700}
+.matriz td.I,.ley .I{background:var(--c4);color:var(--c1)}
+.matriz td.D,.ley .D{background:var(--c3);color:#101522}
+.matriz td.C,.ley .C{background:var(--c1);color:#fff}
+.ley{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.ley span{padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.fila{display:grid;grid-template-columns:minmax(120px,320px) 1fr 110px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.pista{background:var(--c4);height:16px;border-radius:99px;overflow:hidden}
+.barra{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.alto-max{max-height:420px}
+form select{max-width:420px}
+@media(max-width:600px){body{padding:14px 16px 32px}header{padding:20px}label,input,select{width:100%;min-width:0}.fila{grid-template-columns:1fr}}
+@media(max-width:700px){
+body{padding:14px 14px 32px}
+header{padding:20px}header div{font-size:15px}
+input,select,button{font-size:16px;min-height:48px}
+.controles{flex-direction:column;align-items:stretch}
+.controles label,.controles input,.controles select,.controles button{width:100%;max-width:100%;min-width:0;align-self:stretch}
+label{font-size:14px}
+.tabla{-webkit-overflow-scrolling:touch}
+.tabla table{min-width:760px;font-size:15px}
+th{font-size:13px}
+.matriz th:first-child,.matriz td:first-child{min-width:170px}
+.fila{grid-template-columns:1fr;gap:4px;font-size:15px}
+.menu{grid-template-columns:1fr;gap:14px}
+.menu a{min-height:88px;padding:18px}
+.menu span{font-size:16px}
+}
+@media(max-width:700px){
+.tabla::before{content:"Desliza la tabla hacia los lados ↔";display:block;position:sticky;left:0;width:max-content;padding:10px 14px;font-size:14px;color:var(--gris)}
+.tabla th:first-child,.tabla td:first-child{position:sticky;left:0;z-index:1;box-shadow:2px 0 0 var(--linea)}
+.tabla td:first-child{background:#fff}
+.tabla th:first-child{z-index:2;background:var(--c4)}
+}
+.formulario textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #d5d9e2;width:100%;min-height:70px}
+.formulario .ancho{flex:1 1 100%}
+[hidden]{display:none!important}
+#aviso{font-weight:600}#aviso.error{color:#8c1d18}
+</style>
+</head>
+<body>
+<header>
+<h1>Colegio Montessori · Formación docente</h1>
+<div>Nivel Superior. Datos ficticios.</div>
+</header>
+<p><a href="index.html">← Inicio</a></p>
+<form class="controles" id="acceso" hidden>
+<label>Clave de acceso<input id="clave" type="password" autocomplete="off" required></label>
+<button>Activar edición</button>
+</form>
+<p id="aviso" role="status"></p>
+<div id="contenido" hidden>
+<div class="controles">
+<label>Buscar<input id="buscar" type="search"></label>
+<label>Competencia<select id="f0"></select></label>
+<label>Modalidad<select id="f1"></select></label>
+<button type="button" id="limpiar">Limpiar filtros</button>
+<button type="button" id="recargar">Actualizar datos</button>
+<button type="button" id="salir">Olvidar clave</button>
+</div>
+<h2>Cursos</h2>
+<p><button type="button" id="a_cu">Agregar curso</button></p>
+<form class="controles formulario" id="e_cu" hidden></form>
+<p id="n_cu"></p>
+<div class="tabla"><table><thead id="h_cu"></thead><tbody id="b_cu"></tbody></table></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const normal = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+const el = (tipo, texto, clase) => { const e = document.createElement(tipo); if (texto !== undefined) e.textContent = texto; if (clase) e.className = clase; return e; };
+const K = "montessori_clave";
+let D = {}, H = {}, clave = "";
+
+function avisar(texto, error) { $("aviso").textContent = texto; $("aviso").className = error ? "error" : ""; }
+async function respuestaJSON(r) {
+  let d;
+  try { d = await r.json(); } catch (e) { throw new Error("Google no devolvió datos. Revisa que el acceso sea «Cualquier usuario»."); }
+  if (!d.ok) throw new Error(d.error || (d.avisos || []).join(". ") || "Google rechazó la petición.");
+  return d;
+}
+async function cargar() {
+  avisar("Cargando…");
+  const d = await respuestaJSON(await fetch(URL_APPS_SCRIPT + "?clave=" + encodeURIComponent(clave) + "&t=" + Date.now()));
+  D = {}; H = {};
+  for (const [tabla, filas] of Object.entries(d.datos)) {
+    H[tabla] = {};
+    D[tabla] = filas.map(f => Object.fromEntries(Object.entries(f).map(([k, v]) => { H[tabla][normal(k)] = k; return [normal(k), v]; })));
+  }
+  $("contenido").hidden = false;
+  if (clave) $("acceso").hidden = true;
+  $("salir").hidden = !clave;
+  try { if (clave) sessionStorage.setItem(K, clave); } catch (e) {}
+  llenarFiltros(); pintar(); avisar("Datos leídos de tu hoja de Google.");
+}
+// POST como texto plano: evita la consulta previa (preflight) que Apps Script no responde.
+async function enviar(accion, tabla, valores) {
+  const fila = {};
+  for (const [k, v] of Object.entries(valores)) fila[(H[tabla] || {})[normal(k)] || k] = v;
+  return respuestaJSON(await fetch(URL_APPS_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ clave, accion, tabla, fila }) }));
+}
+const dato = (fila, nombre) => fila[normal(nombre)] ?? "";
+const lista = tabla => D[tabla] || [];
+const etiqueta = (tabla, id, v) => { const f = lista(tabla).find(x => dato(x, id) === v); return f ? v + " · " + dato(f, "nombre") : v; };
+const opciones = (tabla, id) => lista(tabla).map(f => [dato(f, id), etiqueta(tabla, id, dato(f, id))]);
+const unicos = (tabla, col) => [...new Set(lista(tabla).map(f => String(dato(f, col))))].filter(Boolean).sort().map(v => [v, v]);
+
+function llenarFiltros() {
+  PAGINA.filtros.forEach((f, i) => {
+    const s = $("f" + i), antes = s.value;
+    s.replaceChildren(new Option("Todos", ""), ...f.opciones().map(([v, t]) => new Option(t, v)));
+    s.value = antes; if (s.selectedIndex < 0) s.value = "";
+  });
+}
+const filtro = i => $("f" + i).value;
+function visibles(sec) {
+  const q = normal($("buscar").value);
+  return (sec.filas ? sec.filas() : lista(sec.tabla)).filter(fila =>
+    PAGINA.filtros.every((f, i) => !filtro(i) || !f.en[sec.id] || f.en[sec.id](fila, filtro(i))) &&
+    normal(sec.columnas.map(c => c.ver ? c.ver(fila) : dato(fila, c.n)).join(" ")).includes(q));
+}
+
+function pintar() {
+  if (PAGINA.extra) PAGINA.extra();
+  PAGINA.secciones.forEach(sec => {
+    const cols = sec.columnas.filter(c => !c.visible || c.visible()), filas = visibles(sec);
+    const tr = el("tr"); cols.forEach(c => tr.append(el("th", c.t))); if (sec.editar) tr.append(el("th", "Acción"));
+    $("h_" + sec.id).replaceChildren(tr);
+    $("b_" + sec.id).replaceChildren(...filas.map(fila => {
+      const r = el("tr");
+      cols.forEach(c => { const v = c.ver ? c.ver(fila) : dato(fila, c.n); r.append(el("td", v, c.color ? String(dato(fila, c.n)) : "")); });
+      const td = el("td"), b = el("button", "Editar"); b.type = "button"; b.onclick = () => editor(sec, fila); td.append(b); if (sec.editar) r.append(td);
+      return r;
+    }));
+    if (!filas.length) { const r = el("tr"), td = el("td", "No hay resultados."); td.colSpan = cols.length + (sec.editar ? 1 : 0); r.append(td); $("b_" + sec.id).append(r); }
+    if (sec.total) {
+      const r = el("tr"); cols.forEach(c => r.append(el("td", sec.total(c, filas)))); $("b_" + sec.id).append(r);
+    }
+    $("n_" + sec.id).textContent = "Mostrando " + filas.length + " de " + (sec.filas ? sec.filas() : lista(sec.tabla)).length + (sec.resumen ? sec.resumen(filas) : "");
+  });
+}
+
+function pedirClave() {
+  $("acceso").hidden = false; $("acceso").scrollIntoView({ behavior: "smooth" }); $("clave").focus();
+  avisar("Para agregar o editar escribe tu clave.");
+}
+function editor(sec, fila) {
+  if (!clave) return pedirClave();
+  const form = $("e_" + sec.id), controles = {};
+  const campos = sec.columnas.filter(c => !c.calculado);
+  const valores = () => Object.fromEntries(Object.entries(controles).map(([k, c]) => [k, c.value]));
+  const actualizar = () => campos.filter(c => c.opciones).forEach(c => {
+    const s = controles[c.n], antes = s.dataset.listo ? s.value : (fila ? String(dato(fila, c.n)) : "");
+    const ops = c.opciones(valores());
+    s.replaceChildren(new Option(c.opcional ? "(ninguno)" : "Elige", ""), ...ops.map(([v, t]) => new Option(t, v)));
+    if (antes && !ops.some(o => String(o[0]) === antes)) { if (fila) s.add(new Option(antes, antes)); }
+    s.value = antes; if (s.selectedIndex < 0) s.value = "";
+    s.dataset.listo = "1";
+  });
+  const piezas = campos.map(c => {
+    const l = el("label", c.t), x = el(c.opciones ? "select" : c.area ? "textarea" : "input");
+    x.required = !c.opcional;
+    if (c.num) { x.type = "number"; x.min = 0; }
+    if (c.area) l.className = "ancho";
+    if (!c.opciones) x.value = fila ? dato(fila, c.n) : "";
+    if (fila && (sec.llave.includes(c.n) || c.fijo)) x.disabled = true;
+    controles[c.n] = x; l.append(x); return l;
+  });
+  actualizar();
+  Object.values(controles).forEach(x => x.onchange = actualizar);
+  const ok = el("button", fila ? "Guardar cambios" : "Guardar"), no = el("button", "Cancelar");
+  no.type = "button"; no.onclick = () => form.hidden = true;
+  form.replaceChildren(...piezas, ok, no); form.hidden = false; form.scrollIntoView({ behavior: "smooth" });
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const v = {};
+    campos.forEach(c => { if (!c.fijo) v[c.n] = c.num ? Number(controles[c.n].value) : controles[c.n].value.trim(); });
+    let accion = fila ? "editar" : "agregar";
+    const misma = lista(sec.tabla).some(f => sec.llave.every(k => String(dato(f, k)) === String(v[k])));
+    if (!fila && misma) {
+      if (!sec.reemplaza) return avisar("Ya existe una fila con ese identificador. Usa su botón Editar.", true);
+      accion = "editar";
+    }
+    ok.disabled = true; avisar("Guardando…");
+    try { await enviar(accion, sec.tabla, v); }
+    catch (e) { ok.disabled = false; return avisar("No se confirmó el guardado: " + e.message + " Pulsa «Actualizar datos» antes de reintentar.", true); }
+    form.hidden = true;
+    try { await cargar(); avisar("Guardado en tu hoja de Google."); }
+    catch (e) { avisar("Se guardó, pero no se pudo recargar. Pulsa «Actualizar datos».", true); }
+  };
+}
+
+const fallo = e => avisar("No se pudieron leer los datos: " + e.message, true);
+function iniciar() {
+  PAGINA.secciones.forEach(sec => { if (sec.agregar) $("a_" + sec.id).onclick = () => editor(sec, null); });
+  PAGINA.filtros.forEach((f, i) => $("f" + i).onchange = pintar);
+  $("buscar").oninput = pintar;
+  $("limpiar").onclick = () => { $("buscar").value = ""; PAGINA.filtros.forEach((f, i) => $("f" + i).value = ""); pintar(); };
+  $("recargar").onclick = () => cargar().catch(fallo);
+$("acceso").onsubmit = async ev => {
+  ev.preventDefault(); clave = $("clave").value.trim();
+  try { await cargar(); avisar("Edición activada. Ya puedes agregar o editar."); $("clave").value = ""; }
+  catch (e) { clave = ""; avisar("No se activó la edición: " + e.message, true); $("acceso").hidden = false; }
+};
+$("salir").onclick = () => { try { sessionStorage.removeItem(K); } catch (e) {} location.reload(); };
+try { clave = sessionStorage.getItem(K) || ""; } catch (e) {}
+cargar().catch(e => { if (!clave) return fallo(e); clave = ""; try { sessionStorage.removeItem(K); } catch (x) {} cargar().catch(fallo); });
+}
+
+const PAGINA={
+filtros:[{t:"Competencia",opciones:()=>opciones("COMPETENCIAS","ID_COMPETENCIA"),en:{cu:(f,v)=>dato(f,"ID_COMPETENCIA")===v||dato(f,"ID_COMPETENCIA_2")===v}},
+{t:"Modalidad",opciones:()=>unicos("CURSOS","modalidad"),en:{cu:(f,v)=>dato(f,"modalidad")===v}}],
+secciones:[{id:"cu",editar:true,agregar:"Agregar curso",tabla:"CURSOS",titulo:"Cursos",llave:["ID_CURSO"],
+resumen:l=>" · "+l.reduce((s,f)=>s+Number(dato(f,"duración_horas")||0),0)+" horas",columnas:[
+{n:"ID_CURSO",t:"ID"},{n:"nombre",t:"Curso"},{n:"propósito",t:"Propósito",area:1},
+{n:"ID_COMPETENCIA",t:"Competencia",opciones:()=>opciones("COMPETENCIAS","ID_COMPETENCIA"),ver:f=>etiqueta("COMPETENCIAS","ID_COMPETENCIA",dato(f,"ID_COMPETENCIA"))},
+{n:"ID_ASIGNATURA",t:"Asignatura",opciones:()=>opciones("ASIGNATURAS","ID_ASIGNATURA"),ver:f=>etiqueta("ASIGNATURAS","ID_ASIGNATURA",dato(f,"ID_ASIGNATURA"))},
+{n:"duración_horas",t:"Horas",num:1},{n:"modalidad",t:"Modalidad"},{n:"producto_final",t:"Producto final"},
+{n:"ID_COMPETENCIA_2",t:"Competencia 2",opciones:()=>opciones("COMPETENCIAS","ID_COMPETENCIA"),opcional:1,ver:f=>etiqueta("COMPETENCIAS","ID_COMPETENCIA",dato(f,"ID_COMPETENCIA_2"))}]}]};
+// Actualización automática: cada minuto y al volver a la pestaña.
+let ocupado = false;
+async function refrescar() {
+  if (ocupado || document.hidden || $("contenido").hidden) return;
+  ocupado = true;
+  try { await cargar(); avisar("Actualizado a las " + new Date().toLocaleTimeString("es-MX")); }
+  catch (e) { avisar("No se pudo actualizar: " + e.message, true); }
+  ocupado = false;
+}
+setInterval(refrescar, 60000);
+document.addEventListener("visibilitychange", refrescar);
+iniciar();
+</script>
+</body>
+</html>
